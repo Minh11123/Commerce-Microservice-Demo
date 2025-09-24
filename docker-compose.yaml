@@ -84,6 +84,15 @@ services:
       - "8084:8084"
     networks:
       - microservice_system
+  aggregator_service:
+    build: ./aggregator_service
+    depends_on:
+      - order_service
+      - customer_service
+    ports:
+      - "8090:8090"
+    networks:
+      - microservice_system
   discovery_service:
     build: ./discovery_service
     ports:
